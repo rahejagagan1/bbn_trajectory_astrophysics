@@ -1,0 +1,70 @@
+###########################
+#   General input files   #
+###########################
+
+# Reaction rates and isotope information
+# [cite: 904, 915] Points to the list of isotopes used
+net_source    = "net_bbn"       
+
+# [cite: 905] The file containing nuclear reaction rates
+reaclib_file  = "bbn_reactions.dat"  
+
+# [cite: 906] The file containing mass/energy data
+isotopes_file = "bbn_winvne.dat"     
+
+
+############################
+# Thermodynamic conditions #
+############################
+
+# Tells WinNet to read from a custom file
+trajectory_mode          = "from_file"   
+
+# Format of our Python output: Time, Temp, Density, Ye
+trajectory_format        = "time T9 rho Ye" 
+
+# [cite: 900] The file we just created in Step 1
+trajectory_file          = "bbn_trajectory.dat" 
+
+
+###########################
+#     Output Settings     #
+###########################
+
+# [cite: 907] Output specific isotope tracking
+track_nuclei_file = "track_nuclei"
+track_nuclei_every = 1
+
+
+###################################
+# Nuclear statistical equilibrium #
+###################################
+# (These values in your file are already fine, usually 10-20 GK for BBN)
+initemp_hot  = 2.0e1
+initemp_cold = 2.0e1
+nsetemp_hot  = 2.0e1
+nsetemp_cold = 2.0e1
+
+
+########################
+# Termination settings #
+########################
+
+# [cite: 903] Run until the end of the trajectory file
+termination_criterion = 0
+
+
+###############
+# Other flags #
+###############
+
+# [cite: 903] Standard screening for plasma
+screening_mode = 1
+
+
+#######################
+# Numerical parameter #
+#######################
+
+# [cite: 903] Implicit Euler solver
+solver = 0
